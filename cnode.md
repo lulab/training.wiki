@@ -7,7 +7,37 @@
 
 **Here is an example of my .bashrc: /home/john/.bashrc \(see also /home/john/shortcuts\)**
 
-## 2\) Installation of System Software -- for admins
+## 2\) Installation of Bioinformatics Software -- for admins
+
+**Tools**
+
+| Software | Version | Installation Method | Person | Installation Date |
+| :--- | :--- | :--- | :--- | :--- |
+| bowtie | 1.2.0 | bioconda | Yang Li | 2018.4.9 17:00 |
+| bowtie2 | 2.3.0 | bioconda | Yang Li | 2018.4.9 17:00 |
+| bwa | 0.7.15 | bioconda | Yang Li | 2018.4.9 17:00 |
+| star | 2.5.4a | bioconda | Yang Li | 2018.4.9 17:00 |
+| samtools | 1.7 | bioconda | Yang Li | 2018.4.9 17:00 |
+| bedtools | 2.27.1 | bioconda | Yang Li | 2018.4.9 17:00 |
+| FASTX-Toolkit | 0.0.14 | bioconda | Yang Li | 2018.4.9 17:00 |
+| fastqc | 0.11.5 | bioconda | Yang Li | 2018.4.9 17:00 |
+| cutadapt | 1.16 | bioconda | Yang Li | 2018.4.9 17:00 |
+| Trimmomatic | 0.36 | bioconda | Yang Li | 2018.4.9 17:00 |
+| HTSeq | 0.9.1 | bioconda | Yang Li | 2018.4.9 17:00 |
+
+**Packages**
+
+| Software | Type | Person | Installation Date |
+| :--- | :--- | :--- | :--- |
+| bioconductor | R | Yang Li | 2018.4.10 10:00 |
+| edgeR | R | Yang Li | 2018.4.10 10:00 |
+| DESeq2 | R | Yang Li | 2018.4.10 10:00 |
+
+
+
+
+
+## 3\) Installation of System Software -- for admins
 
 
 | Software | Installation Method and Path | Person | Installation Date |
@@ -133,33 +163,6 @@ conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anacond
 conda config --add default_channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/bioconda/
 conda config --set show_channel_urls yes
 ```
-
-## 3\) Installation of Bioinformatics Software -- for admins
-
-
-** Tools **
-
-| Software | Version | Installation Method | Person | Installation Date |
-| :--- | :--- | :--- | :--- | :--- |
-| bowtie | 1.2.0 | bioconda | Yang Li | 2018.4.9 17:00 |
-| bowtie2 | 2.3.0 | bioconda | Yang Li | 2018.4.9 17:00 |
-| bwa | 0.7.15 | bioconda | Yang Li | 2018.4.9 17:00 |
-| star | 2.5.4a | bioconda | Yang Li | 2018.4.9 17:00 |
-| samtools | 1.7 | bioconda | Yang Li | 2018.4.9 17:00 |
-| bedtools | 2.27.1 | bioconda | Yang Li | 2018.4.9 17:00 |
-| FASTX-Toolkit | 0.0.14 | bioconda | Yang Li | 2018.4.9 17:00 |
-| fastqc | 0.11.5 | bioconda | Yang Li | 2018.4.9 17:00 |
-| cutadapt | 1.16 | bioconda | Yang Li | 2018.4.9 17:00 |
-| Trimmomatic | 0.36 | bioconda | Yang Li | 2018.4.9 17:00 |
-| HTSeq | 0.9.1 | bioconda | Yang Li | 2018.4.9 17:00 |
-
-**Packages**
-
-| Software | Type | Person | Installation Date |
-| :--- | :--- | :--- | :--- |
-| bioconductor | R | Yang Li | 2018.4.10 10:00 |
-| edgeR | R | Yang Li | 2018.4.10 10:00 |
-| DESeq2 | R | Yang Li | 2018.4.10 10:00 |
 
 
 
