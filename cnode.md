@@ -24,7 +24,7 @@
 | cutadapt | 1.16 | bioconda | Yang Li | 2018.4.9 17:00 |
 | Trimmomatic | 0.36 | bioconda | Yang Li | 2018.4.9 17:00 |
 | HTSeq | 0.9.1 | bioconda | Yang Li | 2018.4.9 17:00 |
-| Homer | v4.4 | perl | Yang Li | 2018.4.18 16:00 |
+| Homer | v4.9 | perl | Yang Li | 2018.4.18 16:00 |
 | sra toolkit | 2.9.0 | compiled binaries | Yang Li | 2018.4.18 16:00 |
 
 
