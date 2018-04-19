@@ -4,18 +4,18 @@
 
 #### Tips
 ##### Setup
-*[Setup_cxp](https://github.com/lulab/training/wiki/setup_chenxupeng)
-*[Setup_xlc](https://github.com/lulab/training/wiki/setup_xulongchen)
+* [Setup_cxp](https://github.com/lulab/training/wiki/setup_chenxupeng)
+* [Setup_xlc](https://github.com/lulab/training/wiki/setup_xulongchen)
 
 ##### Linux
-*[Linux_cxp](https://github.com/lulab/training/wiki/linux_chenxupeng)
-*[Linux_xlc](https://github.com/lulab/training/wiki/linux_xulongchen)
+* [Linux_cxp](https://github.com/lulab/training/wiki/linux_chenxupeng)
+* [Linux_xlc](https://github.com/lulab/training/wiki/linux_xulongchen)
 
 ##### R
-*[R_kyx](https://github.com/lulab/training/wiki/r_keyuxi)
+* [R_kyx](https://github.com/lulab/training/wiki/r_keyuxi)
 
 ##### Other Tips
-*[Deep Learning Practice](https://github.com/lulab/training/wiki/Deep-Learning-Practice)
+* [Deep Learning Practice](https://github.com/lulab/training/wiki/Deep-Learning-Practice)
 
 ## External Links
 * [Shared_zhi_j_lu](https://github.com/lulab/training/wiki/shared_external_zhi_j_lu)
