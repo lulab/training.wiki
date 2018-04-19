@@ -3,21 +3,21 @@
 * [cnode](https://github.com/lulab/training/wiki/cnode)
 
 #### Tips
-##### Setup
+**Setup**
 * [Setup_cxp](https://github.com/lulab/training/wiki/setup_chenxupeng)
 * [Setup_xlc](https://github.com/lulab/training/wiki/setup_xulongchen)
 
-##### Linux
+**Linux**
 * [Linux_cxp](https://github.com/lulab/training/wiki/linux_chenxupeng)
 * [Linux_xlc](https://github.com/lulab/training/wiki/linux_xulongchen)
 
-##### R
+**R**
 * [R_kyx](https://github.com/lulab/training/wiki/r_keyuxi)
 
-##### Other Tips
+**Other Tips**
 * [Deep Learning Practice](https://github.com/lulab/training/wiki/Deep-Learning-Practice)
 
-## External Links
+#### External Links
 * [Shared_zhi_j_lu](https://github.com/lulab/training/wiki/shared_external_zhi_j_lu)
 * [Shared_binbin](https://github.com/lulab/training/wiki/shared_external_shibinbin)
 * [Shared_liyang](https://github.com/lulab/training/wiki/shared_external_liyang)
