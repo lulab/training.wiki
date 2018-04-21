@@ -1,5 +1,5 @@
 #### Getting Started
-* [Getting Started](Home)
+* [[home]]
 * [[cnode config.|cnode]]
 
 
