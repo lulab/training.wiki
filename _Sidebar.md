@@ -1,6 +1,6 @@
 #### Getting Started
 * [[home]]
-* [[cnode config.|cnode]]
+* [[cnode config|cnode]]
 
 
 #### Additional Tutorial
