@@ -8,14 +8,14 @@
 * [[R]] - Li Yang
 * [[Python]] -- Binbin
 
-**PART II**
+**PART II** -- Li Yang
 * [[1. Preprocessing, Mapping and QC|mapping]] -- Siqi
-* [[2. Construction of expression matrix|expression]] -- Li Yang
+* [[2. Construction of expression matrix|expression]] 
 * [[3. Differential Expression Analysis|diff_exp]]
 
-#### Tips
+#### Shared Tips
 - **Setup**
-    - [Setup_cxp](https://github.com/lulab/training/wiki/setup_chenxupeng)
+    - [Setup_cxp](setup_chenxupeng)
     - [Setup_xlc](https://github.com/lulab/training/wiki/setup_xulongchen)
 
 - **Linux**
