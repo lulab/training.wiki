@@ -2,6 +2,17 @@
 * [Getting Started](https://github.com/lulab/training/wiki/Home)
 * [cnode](https://github.com/lulab/training/wiki/cnode)
 
+#### Additional Tutorial
+**PART I**
+* [[bash]] - Li Yang
+* [[R]] - Li Yang
+* [[Python]] -- Binbin
+
+**PART II**
+* [[1. Preprocessing, Mapping and QC|mapping]] -- Siqi
+* [[2. Construction of expression matrix|expression]] -- Li Yang
+* [[3. Differential Expression Analysis|diff_exp]]
+
 #### Tips
 - **Setup**
     - [Setup_cxp](https://github.com/lulab/training/wiki/setup_chenxupeng)
