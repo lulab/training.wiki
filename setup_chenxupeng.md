@@ -1,4 +1,4 @@
-#Tips about Setup
+# Tips about Setup
 
 ##### Edited by 19' Under Xupeng Chen
 
