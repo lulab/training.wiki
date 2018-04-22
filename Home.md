@@ -9,5 +9,5 @@
 
 ---
 
-* Time: 每周四下午4-6pm （3.15.开始第一次）\([calendar](https://calendar.google.com/calendar/embed?src=rhfq9d5sr46lqjpg3vd1ncbosc%40group.calendar.google.com&ctz=Asia%2FShanghai)\)
-* Class：生物技术馆一层2-105会议室 \([map](http://bioinfo.life.tsinghua.edu.cn/map)\)
+* ⌛️ Time: 每周四下午4-6pm （3.15.开始第一次）\([calendar](https://calendar.google.com/calendar/embed?src=rhfq9d5sr46lqjpg3vd1ncbosc%40group.calendar.google.com&ctz=Asia%2FShanghai)\)
+* 👨‍🎓 Class：生物技术馆一层2-105会议室 \([map](http://bioinfo.life.tsinghua.edu.cn/map)\)
