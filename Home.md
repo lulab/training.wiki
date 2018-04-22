@@ -2,7 +2,7 @@
 
 ### Study Group
 
-* [Skills and Scores of Each Team](https://docs.qq.com/sheet/BqI21X2yZIht1jLFpM2qXefA4V9PrZ2n1aQI0KTDv62UUXnh1) in 2018
+* ✨ [Skills and Scores of Each Team](https://docs.qq.com/sheet/BqI21X2yZIht1jLFpM2qXefA4V9PrZ2n1aQI0KTDv62UUXnh1) in 2018
 
 
 
