@@ -6,7 +6,7 @@
 
 ### Notes: [https://www.gitbook.com/book/lulab/bioinfo-training](https://www.gitbook.com/book/lulab/bioinfo-training)
 
-### Code: [https://github.com/lulab/PI](https://github.com/lulab/PI)
+### Code: https://urluzhi.github.io/scripts
 
 
 
