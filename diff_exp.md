@@ -50,10 +50,10 @@ Ti = T0 * (RPMi / RPM0)
 [RNA-Seq normalization explained](https://ro-che.info/articles/2016-11-28-rna-seq-normalization)
 
 ### 3.1.3 Systematic biases**
-![](https://github.com/lulab/training/blob/master/assets/systematic biases.png)
+![](https://github.com/lulab/training/blob/master/assets/systematic%20biases.png)
 
 ### 3.1.4 Size factor & global-scale normalization**
-![](https://github.com/lulab/training/blob/master/assets/size factor.png)
+![](https://github.com/lulab/training/blob/master/assets/size%20factor.png)
 
 **Notes**
 * Selecting Between-Sample RNA-Seq Normalization Methods from the Perspective of their Assumptions
