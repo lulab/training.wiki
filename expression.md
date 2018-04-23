@@ -300,7 +300,7 @@ Retain genes: \(Reads &gt;= 1 counts\) &gt;= 20% samples.
 > dev.off()
 ```
 
-![](/assets/NC.jpg)
+![](https://github.com/lulab/training/blob/master/assets/NC.jpg)
 
 ## Scripts summary
 
