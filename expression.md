@@ -1,7 +1,5 @@
 # 2. Construction of expression matrix
-
 -- Yang Eric Li
-
 ## 2.1 Visualization: Genome Broswer
 
 ### 2.1.1 Build bedGraph/bigwig files
@@ -15,10 +13,12 @@ samtools view -S -b NC_1.miRNA_hg38_mapped.sam | samtools sort - > NC_1.miRNA_hg
 samtools index NC_1.miRNA_hg38_mapped.bam > NC_1.miRNA_hg38_mapped.bai
 # create bedGraph
 bedtools genomecov -ibam NC_1.miRNA_hg38_mapped.bam -bga -split | sort -k1,1 -k2,2n > NC_1.miRNA_hg38_mapped.bedGraph
+# convert bedGraph to bigWig
+
 ```
 
 **Note**
-[http://bedtools.readthedocs.io/en/latest/content/tools/genomecov.html](http://bedtools.readthedocs.io/en/latest/content/tools/genomecov.html)
+http://bedtools.readthedocs.io/en/latest/content/tools/genomecov.html
 
 #### use homer
 
@@ -30,7 +30,7 @@ makeTagDirectory NC_1.miRNA.tagDir/ NC_1.miRNA_hg38_mapped.sam -format sam
 ```
 
 If the experiment is strand specific paired end sequencing, add "-sspe" to the end. If it's unstranded paired-end sequencing, no extra options are needed.
-makeTagDirectory tags\_Dir/ inputfile.sam -format sam -sspe
+makeTagDirectory tags_Dir/ inputfile.sam -format sam -sspe
 
 * ##### 2.Make bedGraph visualization files for each tag directory
 
@@ -45,7 +45,7 @@ makeUCSCfile NC_1.miRNA.tagDir/ -fragLength given -o auto
 [https://igv.org/](https://igv.org/)
 ![](http://software.broadinstitute.org/software/igv/sites/cancerinformatics.org.igv/files/images/igv_desktop_callouts.jpg)
 
-in our case, try to load the bam and bigwig format file![](/assets/igv.jpeg)
+in our case, try to load the bam and bigwig format file![](/imgs/igv.jpeg)
 
 ### 2.1.3 UCSC genome browser
 
@@ -124,7 +124,8 @@ in our case
 htseq-count -m intersection-strict --idattr=Name --type=miRNA_primary_transcript NC_1.miRNA_hg38_mapped.sam /BioII/lulab_b/shared/genomes/human_hg38/gtf/miRNA.gff > NC_1.miRNA.htseq.counts
 ```
 
-* 3 overlap resolution models![](/assets/HTSeq.png)
+* 3 overlap resolution models
+*![](https://htseq.readthedocs.io/en/release_0.9.1/_images/count_modes.png)
 * We shared our snakemake package used for exRNA-seq expression matrix construction.[Github.](https://github.com/SiqiWang94/Construct_expression_matrix_of_exRNA-seq_data)
 
 **Tips**
@@ -213,9 +214,8 @@ analyzeRepeats.pl /BioII/lulab_b/shared/genomes/human_hg38/gtf/miRNA.gtf hg38 -c
 **Tips:**
 in default, homer do not use gff format file but gtf format.
 look into the difference between:
-
-* /BioII/lulab\_b/shared/genomes/human\_hg38/gtf/miRNA.gtf
-* /BioII/lulab\_b/shared/genomes/human\_hg38/gtf/miRNA.gff
+/BioII/lulab\_b/shared/genomes/human\_hg38/gtf/miRNA.gtf
+/BioII/lulab\_b/shared/genomes/human\_hg38/gtf/miRNA.gff
 
 ### 2.2.4 Merge to expression matrix
 
@@ -232,7 +232,7 @@ AfterSurgery_1.miRNA.tagDir/ AfterSurgery_2.miRNA.tagDir/ AfterSurgery_3.miRNA.t
 
 ---
 
-## 2.3 QC: Cleaning the expression matrix
+## 2.3 Cleaning the expression matrix
 
 #### \* load expression matrix
 
@@ -395,14 +395,12 @@ write.table(mx_filterGenes,"hcc_example.homer.ct.filtered.mx",sep="\t",quote=F,c
 ```
 
 ## Homeworks
-
 #### scripts and files: /home/younglee/projects/bioinfoTraining/constructExpMx
-
 **Level I:**
 1. learn how to construct the expression matrix for gencode annotations and all RNA types \(miRNA, piRNA, mRNA, lncRNA...\)
 2. compare the difference between HTSeq, featureCounts and homer
 3. check the bam/bigWig file using IGV
 4. QC and cleaning the expression matrix
+
 **Level II:**
 1. convert bam/sam files coordinates to genome coordinates
-
