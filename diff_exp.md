@@ -50,10 +50,10 @@ Ti = T0 * (RPMi / RPM0)
 [RNA-Seq normalization explained](https://ro-che.info/articles/2016-11-28-rna-seq-normalization)
 
 ### 3.1.3 Systematic biases**
-![](/assets/systematic biases.png)
+![](https://github.com/lulab/training/blob/master/assets/systematic biases.png)
 
 ### 3.1.4 Size factor & global-scale normalization**
-![](/assets/size factor.png)
+![](https://github.com/lulab/training/blob/master/assets/size factor.png)
 
 **Notes**
 * Selecting Between-Sample RNA-Seq Normalization Methods from the Perspective of their Assumptions
@@ -77,7 +77,7 @@ hist(
     main = "Negative Binomial"
 )
 ```
-![](assets/NBmodel.png)
+![](https://github.com/lulab/training/blob/master/assets/NBmodel.png)
 
 Mean:  **μ = mu**
 
@@ -95,7 +95,7 @@ hist(
     main = "Possion"
 )
 ```
-![](assets/possionDistribution.png)
+![](https://github.com/lulab/training/blob/master/assets/possionDistribution.png)
 
 Mean:  **μ = mu**
 
@@ -119,7 +119,7 @@ hist(
     main = "Zero-inflated NB"
 )
 ```
-![](assets/zeroInflatedNB.png)
+![](https://github.com/lulab/training/blob/master/assets/zeroInflatedNB.png)
 
 ## 3.3 Commonly used test and tools
 
@@ -192,7 +192,7 @@ To perform likelihood ratio tests:
 The types of test that are easiest to work with are non-parametric ones. The most commonly used non-parametric test is the Kolmogorov-Smirnov test (KS-test) and we can use it to compare the distributions for each gene in the two individuals.
 
 The KS-test quantifies the distance between the empirical cummulative distributions of the expression of each gene in each of the two populations. It is sensitive to changes in mean experession and changes in variability. However it assumes data is continuous and may perform poorly when data contains a large number of identical values (eg. zeros). Another issue with the KS-test is that it can be very sensitive for large sample sizes and thus it may end up as significant even though the magnitude of the difference is very small.
-![](assets/KStest.png)
+![](https://github.com/lulab/training/blob/master/assets/KStest.png)
 
 
 ## 3.4 Optional: rank-based methods
@@ -200,7 +200,7 @@ The KS-test quantifies the distance between the empirical cummulative distributi
 X Li, et al. A rank-based algorithm of differential expression
 analysis for small cell line data with statistical control. Briefings in Bioinformatics, 2017, 1–10 [link](https://academic.oup.com/bib/advance-article/doi/10.1093/bib/bbx135/4524052)
 
-![](/assets/REOs.png)
+![](https://github.com/lulab/training/blob/master/assets/REOs.png)
 
 ## 3.5 Homeworks
 
