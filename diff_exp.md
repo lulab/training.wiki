@@ -45,6 +45,18 @@ If we regard the spike-in as isoform 0, with the known absolute abundance of T0 
 
 Ti = T0 * (RPMi / RPM0)
 
+Whether we care about absolute or relative expression depends on the biological question in hand. However, looking at relative expression alone can produce unexpected results.
+
+Suppose again that only two isoforms are being expressed, red and yellow. In condition A, the two isoforms are equally expressed. In condition B, the yellow isoform’s expression doubles, while the red isoform’s expression is not affected at all.
+
+![](https://ro-che.info/img/rna-seq-normalization/absexpr.svg)
+
+Now let’s look at the relative expression:
+
+![](https://ro-che.info/img/rna-seq-normalization/relexpr.svg)
+
+Based on this chart, we might conclude that the red isoform is also differentially expressed between the two conditions. Technically this is true, as long as we are talking about relative expression, but this is only a consequence of the overexpression of the yellow isoform.
+
 **Notes**
 
 [RNA-Seq normalization explained](https://ro-che.info/articles/2016-11-28-rna-seq-normalization)
