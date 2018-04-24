@@ -1,6 +1,6 @@
 # Shared Notes and Scripts - 2018 Spring
 
-![Lu Lab Logo](https://github.com/lulab/training/blob/master/img/lulab%20logo.png)
+![Lu Lab Logo](https://github.com/lulab/training/blob/master/assets/lulab%20logo.png)
 
 
 ## Study Group
