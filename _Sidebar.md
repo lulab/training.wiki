@@ -7,7 +7,6 @@
 #### Additional Tutorial
 
 **PART II** -- Li Yang
-* [[1. Preprocessing, Mapping and QC|mapping]] -- Siqi
 * [[2. Construction of expression matrix|expression]] 
 * [[3. Differential Expression Analysis|diff_exp]]
 * [[4. Clustering Analysis|clustering]]
