@@ -4,12 +4,7 @@
 * [[cnode config|cnode]]
 
 
-#### Additional Tutorial
-
-**PART II** -- Li Yang
-* [[2. Construction of expression matrix|expression]] 
-* [[3. Differential Expression Analysis|diff_exp]]
-* [[4. Clustering Analysis|clustering]]
+#### [Additional Tutorial](https://youngleebbs.gitbook.io/bioinfo-training/)
 
 #### Shared Tips
 - **Setup**
