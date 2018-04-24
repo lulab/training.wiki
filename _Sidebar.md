@@ -5,10 +5,6 @@
 
 
 #### Additional Tutorial
-**PART I**
-* [[bash]] - Li Yang
-* [[R]] - Li Yang
-* [[Python]] -- Binbin
 
 **PART II** -- Li Yang
 * [[1. Preprocessing, Mapping and QC|mapping]] -- Siqi
