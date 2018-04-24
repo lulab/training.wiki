@@ -25,7 +25,7 @@
 
 #### External Links
 
-* [Shared_zhi_j_lu](https://github.com/lulab/training/wiki/shared_external_zhi_j_lu)
+* [Shared_zhi_j_lu](https://urluzhi.github.io/scripts/)
 * [Shared_binbin](https://github.com/lulab/training/wiki/shared_external_shibinbin)
 * [Shared_liyang](https://github.com/lulab/training/wiki/shared_external_liyang)
 * [Shared_chenghao](https://github.com/lulab/training/wiki/shared_external_wangchenghao)
