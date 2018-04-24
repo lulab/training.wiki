@@ -1,3 +1,4 @@
+### [Bioinfo Training](https://lulab.github.io/training)
 #### Getting Started
 * [[home]]
 * [[cnode config|cnode]]
