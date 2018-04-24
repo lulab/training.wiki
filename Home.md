@@ -1,13 +1,66 @@
 # Shared Notes and Scripts - 2018 Spring
 
-### Study Group
-
-* ✨ [Skills and Scores of Each Team](https://docs.qq.com/sheet/BqI21X2yZIht1jLFpM2qXefA4V9PrZ2n1aQI0KTDv62UUXnh1) in 2018
-
-
 ![Lu Lab Logo](https://github.com/lulab/training/blob/master/img/lulab%20logo.png)
 
----
 
-* ⌛️ Time: 每周四下午4-6pm （3.15.开始第一次）\([calendar](https://calendar.google.com/calendar/embed?src=rhfq9d5sr46lqjpg3vd1ncbosc%40group.calendar.google.com&ctz=Asia%2FShanghai)\)
-* 👨‍🎓 Class：生物技术馆一层2-105会议室 \([map](http://bioinfo.life.tsinghua.edu.cn/map)\)
+## Study Group
+
+### Skills and Scores of Each Team
+
+#### Scores of PART II 
+
+|    Group              | Map Annotation QC | Expression Matrix | Differential Expression |   |   |   |   |   |
+|-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
+| Group I. 李洋         |                   |                   |                         |   |   |   |   |   |
+| 王思琦                |                   |                   |                         |   |   |   |   |   |
+| 张闫君                |                   |                   |                         |   |   |   |   |   |
+| 颜峻                  |                   |                   |                         |   |   |   |   |   |
+| 杨皓璞                |                   |                   |                         |   |   |   |   |   |
+| Group II.昱敏？知彧？ |                   |                   |                         |   |   |   |   |   |
+| 曹静怡                |                   |                   |                         |   |   |   |   |   |
+| 兰宇轩                |                   |                   |                         |   |   |   |   |   |
+| 徐隆琛                |                   |                   |                         |   |   |   |   |   |
+| 陈旭鹏                |                   |                   |                         |   |   |   |   |   |
+
+
+#### Scores of PART I 
+
+|  Name    | bash | Python | R   | Notes                           | 建议继续第二轮training |
+|----------|------|--------|-----|---------------------------------|------------------------|
+| 王思琦   | 9    | 0      | 7.5 | 经验分享加分                    | Yes                    |
+| 曹静怡   | 9    | 8.5    | 6   | a brief code of gtf2bed program | Yes                    |
+| 徐隆琛   | 9    | 9      | 6   | a brief code of gtf2bed program | Yes                    |
+| 陈旭鹏   | 9    | 8      | 7   | 经验分享加分                    | Yes                    |
+| 王承浩   | 8    | 8      | 8   |                                 | Yes                    |
+| 颜峻     | 9    | 8      | 0   | 经验分享加分                    | Yes                    |
+| 张闫君   | 8    | 7      | 8   |                                 | Yes                    |
+| 兰宇轩   | 8    | 8.5    | 7.5 | a brief code of gtf2bed program | Yes                    |
+| 赖方秾   | 0    | 7.5    | 7.5 |                                 |                        |
+| 王红科   | 6    | 0      | 6   |                                 | No                     |
+| 柯雨曦   | 7    | 0      | 8.5 |                                 | No                     |
+| 史真     | 6    | 0      | 6   |                                 | No                     |
+| 王真     | 6    | 0      | 6   |                                 | No                     |
+| 张刘牧之 | 6    | 0      | 6   |                                 | No                     |
+| 周立群   | 5    | 0      | 0   |                                 | No                     |
+
+
+#### Before Training 
+
+| 姓名     | 年级 | Linux          | R/Matlab       | Perl/Python    |
+|----------|------|----------------|----------------|----------------|
+| 李洋     | 博五 | 高级           | 高级           | 高级           |
+| 史斌斌   | 博四 | 高级           | 高级           | 高级           |
+| 曹静怡   | 博二 | 中级           | 中级           | 初级           |
+| 王思琦   | 博二 | 中级           | 中级           | 初级           |
+| 徐隆琛   | 博一 | 中级           | 中级           | 中级           |
+| 陈旭鹏   | 大三 | 初级           | 中级           | 中级           |
+| 王承浩   | 大三 | 入门           | 初级           | 中级           |
+| 邢耀光   | 博一 | 初级与中级中间 | 初级与中级中间 | 初级与中级中间 |
+| 颜峻     | 大四 | 初级           | 初级           | 初级           |
+| 张刘牧之 | 大三 | 初级           | 入门           | 初级           |
+| 周立群   | 大一 | 初级           | 从未接触       | 初级           |
+| 张闫君   | 大四 | 初级           | 初级           | 初级           |
+| 兰宇轩   | 大三 | 未接触过       | 初级           | 初级           |
+| 柯雨曦   | 大四 | 从未接触       | 初级           | 初级           |
+| 史真     | 博一 |                | 从未接触       | 从未接触       |
+| 王真     | 博三 | 从未接触       | 从未接触       | 从未接触       |
