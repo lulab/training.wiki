@@ -29,3 +29,8 @@
 * [Shared_binbin](https://github.com/lulab/training/wiki/shared_external_shibinbin)
 * [Shared_liyang](https://github.com/lulab/training/wiki/shared_external_liyang)
 * [Shared_chenghao](https://github.com/lulab/training/wiki/shared_external_wangchenghao)
+
+#### Notes
+
+* [[Training Notes]]
+* [[Weekly Tasks]]
