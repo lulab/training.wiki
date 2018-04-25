@@ -30,10 +30,12 @@
     * terminal : grey background, Monaco 18
 * Homework: comparing gft generated fasta file and miRbase 22 fasta file (  http://www.mirbase.org/ftp.shtml) :
 
+```bash
 grep  hsa  ~/Downloads/hairpin.fa |wc -l
 1917
-    grep -c ">" RNAs_fasta/miRNA.fa 
- 1869
+grep -c ">" RNAs_fasta/miRNA.fa 
+1869
+```
 
 **Li Yang:**
 
