@@ -23,7 +23,7 @@
     * 作业/Homework
 
 * Upload your scripts to  共享gitbook or 共享github
-    *  >=1 of your best Bash scripts and >=1 of your best R scripts, with comments inside and/or README.MD
+    * \>=1 of your best Bash scripts and >=1 of your best R scripts, with comments inside and/or README.MD
     * add to upload/ 
     * Good ones will be selected and added to favorites/
 
