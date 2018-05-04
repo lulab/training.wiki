@@ -7,19 +7,19 @@
 
 ### Skills and Scores of Each Team
 
-#### Scores of PART II 
+#### Scores of PART II - Basic Analysis
 
-|    Group              | Map Annotation QC | Expression Matrix | Differential Expression |   |   |   |   |   |
+|    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮training  |   |   |   |   |
 |-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
 | Group I. 李洋         |                   |                   |                         |   |   |   |   |   |
-| 王思琦                |                   |                   |                         |   |   |   |   |   |
+| 王思琦                |                   |                   |                         | Yes |   |   |   |   |
 | 张闫君                |                   |                   |                         |   |   |   |   |   |
 | 颜峻                  |                   |                   |                         |   |   |   |   |   |
-| 杨皓璞                |                   |                   |                         |   |   |   |   |   |
-| Group II.昱敏？知彧？ |                   |                   |                         |   |   |   |   |   |
-| 曹静怡                |                   |                   |                         |   |   |   |   |   |
-| 徐隆琛                |                   |                   |                         |   |   |   |   |   |
-| 陈旭鹏                |                   |                   |                         |   |   |   |   |   |
+| 杨皓璞                |                   |                   |                         | Yes |   |   |   |   |
+| Group II.昱敏？知彧？ |                   |                   |                         | Yes |   |   |   |   |
+| 曹静怡                |                   |                   |                         | Yes |   |   |   |   |
+| 徐隆琛                |                   |                   |                         | Yes |   |   |   |   |
+| 陈旭鹏                |                   |                   |                         | Yes |   |   |   |   |
 
 
 #### Scores of PART I 
