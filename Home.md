@@ -5,7 +5,19 @@
 
 ## Study Group
 
-### Skills and Scores of Each Team
+#### Advanced Training for PART II
+
+|    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮Advanced training  |   |   |   |   |
+|-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
+| Group I. 李洋         |                   |                   |                         | Yes |   |   |   |   |
+| 王思琦                |                   |                   |                         | Yes |   |   |   |   |
+| 杨皓璞                |                   |                   |                         | Yes |   |   |   |   |
+| 王红科（旁听）         |                   |                   |                         | Yes |   |   |   |   |
+| Group II.知彧 |                   |                   |                         | Yes |   |   |   |   |
+| 曹静怡                |                   |                   |                         | Yes |   |   |   |   |
+| 陈旭鹏                |                   |                   |                         | Yes |   |   |   |   |
+| 徐隆琛                |                   |                   |                         | Yes |   |   |   |   |
+
 
 #### Scores of PART II - Basic Analysis
 
