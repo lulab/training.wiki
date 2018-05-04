@@ -9,7 +9,7 @@
 
 #### Scores of PART II - Basic Analysis
 
-|    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮training  |   |   |   |   |
+|    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮Advanced training  |   |   |   |   |
 |-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
 | Group I. 李洋         |                   |                   |                         |   |   |   |   |   |
 | 王思琦                |                   |                   |                         | Yes |   |   |   |   |
