@@ -7,7 +7,7 @@
 
 #### Advanced Training for PART II
 
-|    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮Advanced training  |   |   |   |   |
+|    Group              | Normalization | Imputation | More... | 建议继续第二轮Advanced training  |   |   |   |   |
 |-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
 | Group I. 李洋         |                   |                   |                         | Yes |   |   |   |   |
 | 王思琦                |                   |                   |                         | Yes |   |   |   |   |
