@@ -11,7 +11,7 @@
 
 |    Group              | Map Annotation QC | Expression Matrix | Differential Expression | 建议继续第二轮Advanced training  |   |   |   |   |
 |-----------------------|-------------------|-------------------|-------------------------|---|---|---|---|---|
-| Group I. 李洋         |                   |                   |                         |   |   |   |   |   |
+| Group I. 李洋         |                   |                   |                         | Yes |   |   |   |   |
 | 王思琦                |                   |                   |                         | Yes |   |   |   |   |
 | 张闫君                |                   |                   |                         |   |   |   |   |   |
 | 颜峻                  |                   |                   |                         |   |   |   |   |   |
