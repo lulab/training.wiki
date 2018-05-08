@@ -1,2 +1,2 @@
 Different strategy might be adopt when mapping, considering the inflating affect by collapse, and other (potential) factors such as mapping order etc. Now I shall try to test whether different strategies have significant differences and compare the result with some publications. 
-The script is uploaded [here](http://net.tsinghua.edu.cn). 
+The script is uploaded [here](http://). 
