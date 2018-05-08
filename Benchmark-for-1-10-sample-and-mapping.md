@@ -1,7 +1,7 @@
 In order to save time, we can subtract a part of the .fastq file in order to test whether the whole pipeline work. Now I am going to substract the first $1/10$ from 9 given examples and go through the whole preprocessing, cutadapting, mapping and summary.  
 
 ### Subtract a piece from each example
-```
+```bash
 #!/bin/bash
 #Current working directory should be ~/projects/exRNA/hcc_examples
 mkdir subset
@@ -20,7 +20,7 @@ done
 ### Preprocessing and Mapping
 
 I did this by modifying [this instruction](https://youngleebbs.gitbook.io/bioinfo-training/part-ii/1.preprocessing_mapping_qc) and my bash code, which is quite bulky and easy, will be uploaded later. Codes are mostly like this
-```
+```bash
 for i in BeforeSurgery_1 BeforeSurgery_2 BeforeSurgery_3 AfterSurgery_1 AfterSurgery_2 AfterSurgery_3 NC_1 NC_2 NC_3; 
 do echo "Mapping $i to hg"; 
 #Get timing benchmark
@@ -62,18 +62,18 @@ pie
 ### Time cost
 Also I did time counting for such mapping. 
 
-|                 	 |mapping to hg38(ms) 	| miRNA(ms) 	| piRNA(ms)   	| YRNA(ms)    	| snRNA(ms)   	| srpRNA(ms)  	| tRNA(ms)    	| lncRNA(ms)  	| mRNA(ms)    	|
-|-----------------	|---------------------	|-----------	|-------------	|-------------	|-------------	|-------------	|-------------	|-------------	|-------------	|
-| BeforeSurgery_1 	| 38989                	| 7712      	| 10785       	| 8963        	| 4444        	| 4707        	| 4734        	| 13949       	| 15700       	|
-| BeforeSurgery_2 	| 56311                	| 9817      	| 9540        	| 8774        	| 4979        	| 4610        	| 4868        	| 14926       	| 19275       	|
-| BeforeSurgery_3 	| 38847                	| 11839     	| 10325       	| 9763        	| 4510        	| 4285        	| 4733        	| 13714       	| 17562       	|
+|                 	|Take out first 1/10  |mapping to hg38(ms) 	| miRNA(ms) 	| piRNA(ms)   	| YRNA(ms)    	| snRNA(ms)   	| srpRNA(ms)  	| tRNA(ms)    	| lncRNA(ms)  	| mRNA(ms)    	|
+|-----------------	|---------------------|  ---------------------	|-----------	|-------------	|-------------	|-------------	|-------------	|-------------	|-------------	|-------------	|
+| BeforeSurgery_1 	| 34810 | 38989                	| 7712      	| 10785       	| 8963        	| 4444        	| 4707        	| 4734        	| 13949       	| 15700       	|
+| BeforeSurgery_2 	| 34217 | 56311                	| 9817      	| 9540        	| 8774        	| 4979        	| 4610        	| 4868        	| 14926       	| 19275       	|
+| BeforeSurgery_3 	| 36298 | 38847                	| 11839     	| 10325       	| 9763        	| 4510        	| 4285        	| 4733        	| 13714       	| 17562       	|
 | AfterSurgery_1  	| 42810                	| 7863      	| 11648       	| 12527       	| 4733        	| 5301        	| 5012        	| 15272       	| 19218       	|
-| AfterSurgery_2  	| 45145                	| 8808      	| 9208        	| 9702        	| 4423        	| 4573        	| 4558        	| 15256       	| 18711       	|
-| AfterSurgery_3  	| 41328                	| 7362      	| 11191       	| 13066       	| 4779        	| 5605        	| 5330        	| 14657       	| 19787       	|
-| NC_1            	| 42368                	| 8887      	| 11798       	| 16301       	| 4976        	| 5157        	| 4738        	| 13896       	| 20799       	|
-| NC_2            	| 43577                	| 7615      	| 9876        	| 17203       	| 4952        	| 5031        	| 5506        	| 14128       	| 20036       	|
-| NC_3            	| 46508                	| 7920      	| 9908        	| 15518       	| 5093        	| 5152        	| 6004        	| 13713       	| 20917       	|
-| Avg             	| 40653.667        	| 8647      	| 10475.444 	| 12424.111 	| 4765.444 	| 4935.667 	| 5053.667 	| 14390.111 	| 19111.667 	|
+| AfterSurgery_2  	|1106(??) | 45145                	| 8808      	| 9208        	| 9702        	| 4423        	| 4573        	| 4558        	| 15256       	| 18711       	|
+| AfterSurgery_3  	| 19927 | 41328                	| 7362      	| 11191       	| 13066       	| 4779        	| 5605        	| 5330        	| 14657       	| 19787       	|
+| NC_1            	| 35511 | 42368                	| 8887      	| 11798       	| 16301       	| 4976        	| 5157        	| 4738        	| 13896       	| 20799       	|
+| NC_2            | 35033 | 43577                	| 7615      	| 9876        	| 17203       	| 4952        	| 5031        	| 5506        	| 14128       	| 20036       	|
+| NC_3            	| 34953 | 46508                	| 7920      	| 9908        	| 15518       	| 5093        	| 5152        	| 6004        	| 13713       	| 20917       	|
+| Avg             	| | 40653.667        	| 8647      	| 10475.444 	| 12424.111 	| 4765.444 	| 4935.667 	| 5053.667 	| 14390.111 	| 19111.667 	|
 
 
-Mapping for such file with total lines of $10^6$ would take $10^2$s for each, which is pretty quick. But the wc was pretty slow, which takes $10-10^2$s for line counting each time and $10^2-10^3$s for subtracting.
+Mapping for such file with total lines of $10^6$ would take $10^2$s for each, which is pretty quick. But the wc was pretty slow, which takes $10^2$s for line counting each time and $10^2-10^3$s for subtracting.
