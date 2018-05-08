@@ -1,2 +1,11 @@
 Different strategy might be adopt when mapping, considering the inflating affect by collapse, and other (potential) factors such as mapping order etc. Now I shall try to test whether different strategies have significant differences and compare the result with some publications. 
 The script is uploaded [here](http://). 
+Notation: I means collapsed prior to mapping, II for uncollapsed; A for mapping in order given in [this page]; B for mapping small RNAs(incl ) first, mid-range RNAs second and long RNA last; C means; D means ...
+## I x A
+The [result](https://www.dropbox.com/s/ochlebl1t5ykzvz/After_Collapse_A.xlsx?dl=0) has been uploaded. 
+## II x A
+## I x B
+## II x B
+## I x C
+## II x C
+# Conclusion
