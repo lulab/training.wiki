@@ -1,7 +1,4 @@
 In order to save time, we can subtract a part of the .fastq file in order to test whether the whole pipeline work. Now I am going to substract the first $1/10$ from 9 given examples and go through the whole preprocessing, cutadapting, mapping and summary.  
-```
-knitr::opts_chunk$set(echo = TRUE)
-```
 
 ### Subtract a piece from each example
 ```
