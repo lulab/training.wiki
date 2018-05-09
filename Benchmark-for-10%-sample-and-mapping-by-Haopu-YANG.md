@@ -253,6 +253,105 @@ ln -s 02.mapping/$j/hg38other/$j.unAligned.fq 02.mapping/$j/hg38other/$j.hg38oth
 
 done;
 
+## summary the results and statistics
+
+mkdir stat
+
+## number of mapped readsfor each RNA types
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j;
+
+# total library size
+
+libSizeN=`cat log/$j.cutadapt.log | grep 'Total reads processed' | awk 'BEGIN{FS=OFS=":"}{print $2}' | sed 's/^ *//g' | sed 's/,//g'`
+
+echo -e "$j\tpreprocess\tlibSizeN\t$libSizeN" >> stat/$j.readsN.stat.tsv
+
+# too short
+
+tooShortN=`cat log/$j.cutadapt.log | grep 'Reads that were too short' | awk 'BEGIN{FS=OFS=":"}{print $2}' | sed 's/^ *//g' | sed 's/,//g' | cut -d ' ' -f 1`
+
+echo -e "$j\tpreprocess\ttooShortN\t$tooShortN" >> stat/$j.readsN.stat.tsv
+
+# clean reads
+
+cleanN=`cat log/$j.cutadapt.log | grep 'Reads written' | awk 'BEGIN{FS=OFS=":"}{print $2}' | sed 's/^ *//g' | sed 's/,//g' | cut -d ' ' -f 1`
+
+echo -e "$j\tpreprocess\tcleanN\t$cleanN" >> stat/$j.readsN.stat.tsv
+
+# rRNA mapped reads
+
+rRNA_N=`samtools flagstat 02.mapping/$j/no_rRNA/$j.rRNA_exon.clean.bam | awk 'NR==5{print $1}'`
+
+echo -e "$j\tpreprocess\trRNA_N\t$rRNA_N" >> stat/$j.readsN.stat.tsv
+
+# kept reads
+
+keptN=`grep '@' 02.mapping/$j/no_rRNA/$j.rRNA_exon.unmapped.fastq | wc -l`
+
+echo -e "$j\tpreprocess\tkeptN\t$keptN" >> stat/$j.readsN.stat.tsv
+
+# map to hg38
+
+hg38_N=`samtools flagstat 02.mapping/$j/hg38/$j.hg38.clean.bam | awk 'NR==5{print $1}'`
+
+echo -e "$j\tmap2hg38\thg38\t$hg38_N" >> stat/$j.readsN.stat.tsv
+
+# map to different RNA types
+
+for k in miRNA piRNA Y_RNA_exon snRNA srpRNA_exon tRNA lncRNA_exon mRNA_exon;
+
+do echo $k;
+
+RNAtypes_N=`samtools flagstat 02.mapping/$j/$k/$j.$k.rsem.clean.bam | awk 'NR==5{print $1}'`
+
+echo -e "$j\tsequentialMap\t$k\t$RNAtypes_N" >> stat/$j.readsN.stat.tsv
+
+done;
+
+# map to hg38 other region
+
+hg38other_N=`samtools flagstat 02.mapping/$j/hg38other/$j.hg38other.clean.bam | awk 'NR==5{print $1}'`
+
+echo -e "$j\tmap2hg38other\thg38other\t$hg38other_N" >> stat/$j.readsN.stat.tsv
+
+# non-human
+
+nonHuman_N=`grep '@' 02.mapping/$j/hg38other/$j.hg38other.unmapped.fastq | wc -l`
+
+echo -e "$j\tmap2hg38other\tnonHuman_N\t$nonHuman_N" >> stat/$j.readsN.stat.tsv
+
+done;
+
+
+
+
+
+## length of mapped reads for each RNA types
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j;
+
+for k in miRNA piRNA Y_RNA_exon snRNA srpRNA_exon tRNA lncRNA_exon mRNA_exon;
+
+do echo $k;
+
+samtools view 02.mapping/$j/$k/$j.$k.rsem.clean.bam | awk 'BEGIN{FS=OFS="\t"}{print length($10)}' | sort -n | uniq -c | awk 'BEGIN{FS=" "; OFS="\t"}{print $2,$1}' | sort -nk1,1 | sed -e "s/^/$j\t$k\t/g" >> stat/$j.lengthN.stat.tsv
+
+done;
+
+sed -i -e "1i sample\ttype\tlen\tnum" stat/$j.lengthN.stat.tsv
+
+done;
+
+
 ```
 
 
