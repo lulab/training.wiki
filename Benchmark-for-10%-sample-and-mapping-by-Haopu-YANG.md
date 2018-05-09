@@ -353,6 +353,11 @@ done;
 
 
 ```
+### Collapse (Optional)
+If you want to do collapse here, you can use the following script. It works fine, but the expression matrix is built on un-collapsed data. 
+
+### Build Expression Matrices
+
 
 
 ### Result
