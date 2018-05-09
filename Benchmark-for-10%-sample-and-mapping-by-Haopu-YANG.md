@@ -354,7 +354,104 @@ done;
 
 ```
 ### Collapse (Optional)
-If you want to do collapse here, you can use the following script. It works fine, but the expression matrix is built on un-collapsed data. 
+If you want to save time , you can skip the collapse step, which is quite time-consuming. It works fine, and the expression matrix is built on un-collapsed data. 
+```
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j
+
+for l in 16 18 20 36;
+
+do echo $l;
+
+cutadapt -u -100 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC -m $l --trim-n --too-short-output=01.preprocess/$j.L${l}.tooShort.fastq -o 01.preprocess/$j.cutadapt.L${l}.fastq 00.rawdata/$j.fastq >> log/$j.cutadapt.L${l}.log 2>> log/$j.cutadapt.L${l}.err;
+
+fastx_collapser -i 01.preprocess/$j.cutadapt.L${l}.fastq -o 01.preprocess/$j.cutadapt.L${l}.collapsed.fastq
+
+done;
+
+done;
+
+
+
+# stat number
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j
+
+for l in 16 18 20 36;
+
+do echo $l;
+
+readsN=`grep '@' 01.preprocess/$j.cutadapt.L${l}.fastq | wc -l`;
+
+collapsedReadsN=`grep '>' 01.preprocess/$j.cutadapt.L${l}.collapsed.fastq | wc -l`;
+
+echo -e "$j\t$l\t$readsN\t$collapsedReadsN" >> stat/readsL.collapse.num.sta.txt
+
+done;
+
+done;
+
+
+
+# map to miRNA transcriptome
+
+# cheak the mapping ratio of exactly and >1 mapped reads
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j;
+
+for l in 16 18 20 36;
+
+do echo $l;
+
+# map to miRNA
+
+mkdir 02.mapping/$j/miRNA
+
+echo "start map to miRNA" >> log/$j.miRNA.log 2>> log/$j.L${l}.miRNA.err
+
+bowtie2 -p 4 --sensitive-local --no-unal --un 02.mapping/$j/miRNA/$j.L${l}.unAligned.fq -x src/miRNA 01.preprocess/$j.cutadapt.L${l}.fastq -S 02.mapping/$j/miRNA/$j.L${l}.miRNA.sam >> log/$j.L${l}.miRNA.log 2>> log/$j.L${l}.miRNA.err
+
+done;
+
+done;
+
+
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j;
+
+for l in 16 18 20 36;
+
+do echo $l;
+
+exactlyN=`cat log/$j.L${l}.miRNA.err | grep 'exactly' | awk 'BEGIN{FS=OFS=" "}{print $1}'`
+
+multiN=`cat log/$j.L${l}.miRNA.err | grep '>1' | awk 'BEGIN{FS=OFS=" "}{print $1}'`
+
+RNAtypes_N=`echo $(($exactlyN + $multiN))`
+
+echo -e "$j\tsequentialMap\t$l\t$exactlyN\t$multiN\t$RNAtypes_N" >> stat/readsN.readsL.sta.tsv
+
+done;
+
+done;
+
+
+```
 
 ### Build Expression Matrices
 
