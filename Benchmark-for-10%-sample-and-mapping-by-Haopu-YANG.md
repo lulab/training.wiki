@@ -30,24 +30,229 @@ cutadapt -u -100 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC -m 16 --trim-n --too-shor
 done
 
 #remove rRNA
-for i in `ls /home/yanghaopu/projects/00.rawdata | egrep -v 'zip|html'`;
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
 do j=${i%.*};
+
 echo $j;
-mkdir /home/yanghaopu/projects/03.mapping/$j /home/yanghaopu/projects/03.mapping/$j/no_rRNA
-bowtie2 -p 4 --fr  --sensitive-local --un /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.no_rRNA.fq -x /home/yanghaopu/projects/src/rRNA_exon /home/yanghaopu/projects/01.preprocess/$j.cutadapt.fastq -S /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.rRNA_exon.sam > /home/yanghaopu/projects/log/$j.rm_rRNA.log 2> /home/yanghaopu/projects/log/$j.rm_rRNA.err
+
+mkdir 02.mapping/$j 02.mapping/$j/no_rRNA
+
+bowtie2 -p 4 --sensitive-local --no-unal --un 02.mapping/$j/no_rRNA/$j.no_rRNA.fq -x src/rRNA_exon 01.preprocess/$j.cutadapt.fastq -S 02.mapping/$j/no_rRNA/$j.rRNA_exon.sam > log/$j.rm_rRNA.log 2> log/$j.rm_rRNA.err
+
+samtools view -b -f 16 02.mapping/$j/no_rRNA/$j.rRNA_exon.sam > 02.mapping/$j/no_rRNA/$j.rRNA_exon.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/no_rRNA/$j.rRNA_exon.sam > 02.mapping/$j/no_rRNA/$j.rRNA_exon.clean.bam
+
+samtools fastq 02.mapping/$j/no_rRNA/$j.rRNA_exon.reverseMap.bam > 02.mapping/$j/no_rRNA/$j.rRNA_exon.reverseMap.fastq
+
+cat 02.mapping/$j/no_rRNA/$j.no_rRNA.fq 02.mapping/$j/no_rRNA/$j.rRNA_exon.reverseMap.fastq > 02.mapping/$j/no_rRNA/$j.rRNA_exon.unmapped.fastq
+
+done;
 
 #map to human genome
 
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+do j=${i%.*};
+
+echo $j;
+
+mkdir 02.mapping/$j/hg38
+
+bowtie2 -p 4 --sensitive-local --no-unal --un 02.mapping/$j/hg38/$j.unAligned.fq -x /BioII/lulab_b/shared/genomes/human_hg38/index/bowtie2_hg38_index/GRCh38_p10 02.mapping/$j/no_rRNA/$j.rRNA_exon.unmapped.fastq -S 02.mapping/$j/hg38/$j.hg38.sam > log/$j.map2hg38.log 2> log/$j.map2hg38.err
+
+samtools view -S -b  02.mapping/$j/hg38/$j.hg38.sam > 02.mapping/$j/hg38/$j.hg38.clean.bam 
+
+ln -s 02.mapping/$j/hg38/$j.unAligned.fq 02.mapping/$j/hg38/$j.hg38.unmapped.fastq
+
+done;
 
 
 
+## sequential map to each RNA type 
+
+## rRNA_exon miRNA piRNA Y_RNA_exon snRNA srpRNA_exon tRNA lncRNA_exon mRNA_exon
+
+for i in `ls 00.rawdata | egrep -v 'zip|html'`;
+
+do j=${i%.*};
+
+echo $j;
+
+# map to miRNA
+
+mkdir 02.mapping/$j/miRNA
+
+echo "start map to miRNA" >> log/$j.miRNA.log 2>> log/$j.miRNA.err
+
+bowtie2 -p 4 --sensitive-local --no-unal --un 02.mapping/$j/miRNA/$j.unAligned.fq -x src/miRNA 02.mapping/$j/no_rRNA/$j.rRNA_exon.unmapped.fastq -S 02.mapping/$j/miRNA/$j.miRNA.sam > log/$j.miRNA.log 2> log/$j.miRNA.err
+
+samtools view -b -f 16 02.mapping/$j/miRNA/$j.miRNA.sam > 02.mapping/$j/miRNA/$j.miRNA.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/miRNA/$j.miRNA.sam > 02.mapping/$j/miRNA/$j.miRNA.clean.bam
+
+rsem-tbam2gbam src/miRNA 02.mapping/$j/miRNA/$j.miRNA.clean.bam 02.mapping/$j/miRNA/$j.miRNA.rsem.clean.bam > log/$j.miRNA.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/miRNA/$j.miRNA.reverseMap.bam > 02.mapping/$j/miRNA/$j.miRNA.reverseMap.fastq
+
+cat 02.mapping/$j/miRNA/$j.unAligned.fq 02.mapping/$j/miRNA/$j.miRNA.reverseMap.fastq > 02.mapping/$j/miRNA/$j.miRNA.unmapped.fastq
 
 
-for i in BeforeSurgery_1 BeforeSurgery_2 BeforeSurgery_3 AfterSurgery_1 AfterSurgery_2 AfterSurgery_3 NC_1 NC_2 NC_3; 
-do echo "Mapping $i to hg"; 
-#Get timing benchmark
-time bowtie2 --sensitive-local -x /BioII/lulab_b/shared/genomes/human_hg38/index/bowtie2_hg38_index/GRCh38_p10 -S 03.mapping/$i/09.hg38/$i.hg38.sam --un ./03.mapping/$i/09.hg38/$i.no_hg38.fastq ./02.rRNA/$i/$i.no_rRNA.fastq > 03.mapping/$i/09.hg38/$i.hg38.log; 
-done
+
+# map to piRNA
+
+mkdir 02.mapping/$j/piRNA
+
+echo "start map to piRNA" >> log/$j.piRNA.log 2>> log/$j.piRNA.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/piRNA/$j.unAligned.fq -x src/piRNA 02.mapping/$j/miRNA/$j.miRNA.unmapped.fastq -S 02.mapping/$j/piRNA/$j.piRNA.sam > log/$j.piRNA.log 2> log/$j.piRNA.err
+
+samtools view -b -f 16 02.mapping/$j/piRNA/$j.piRNA.sam > 02.mapping/$j/piRNA/$j.piRNA.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/piRNA/$j.piRNA.sam > 02.mapping/$j/piRNA/$j.piRNA.clean.bam
+
+rsem-tbam2gbam src/piRNA 02.mapping/$j/piRNA/$j.piRNA.clean.bam 02.mapping/$j/piRNA/$j.piRNA.rsem.clean.bam > log/$j.piRNA.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/piRNA/$j.piRNA.reverseMap.bam > 02.mapping/$j/piRNA/$j.piRNA.reverseMap.fastq
+
+cat 02.mapping/$j/piRNA/$j.unAligned.fq 02.mapping/$j/piRNA/$j.piRNA.reverseMap.fastq > 02.mapping/$j/piRNA/$j.piRNA.unmapped.fastq
+
+
+
+# map to Y_RNA
+
+mkdir 02.mapping/$j/Y_RNA_exon
+
+echo "start map to Y_RNA_exon" >> log/$j.Y_RNA_exon.log 2>> log/$j.Y_RNA_exon.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/Y_RNA_exon/$j.unAligned.fq -x src/Y_RNA_exon 02.mapping/$j/piRNA/$j.piRNA.unmapped.fastq -S 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.sam > log/$j.Y_RNA_exon.log 2> log/$j.Y_RNA_exon.err
+
+samtools view -b -f 16 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.sam > 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.sam > 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.clean.bam
+
+rsem-tbam2gbam src/Y_RNA_exon 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.clean.bam 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.rsem.clean.bam > log/$j.Y_RNA_exon.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.reverseMap.bam > 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.reverseMap.fastq
+
+cat 02.mapping/$j/Y_RNA_exon/$j.unAligned.fq 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.reverseMap.fastq > 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.unmapped.fastq
+
+
+
+# map to snRNA
+
+mkdir 02.mapping/$j/snRNA
+
+echo "start map to snRNA" >> log/$j.snRNA.log 2>> log/$j.snRNA.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/snRNA/$j.unAligned.fq -x src/snRNA 02.mapping/$j/Y_RNA_exon/$j.Y_RNA_exon.unmapped.fastq -S 02.mapping/$j/snRNA/$j.snRNA.sam > log/$j.snRNA.log 2> log/$j.snRNA.err
+
+samtools view -b -f 16 02.mapping/$j/snRNA/$j.snRNA.sam > 02.mapping/$j/snRNA/$j.snRNA.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/snRNA/$j.snRNA.sam > 02.mapping/$j/snRNA/$j.snRNA.clean.bam
+
+rsem-tbam2gbam src/snRNA 02.mapping/$j/snRNA/$j.snRNA.clean.bam 02.mapping/$j/snRNA/$j.snRNA.rsem.clean.bam > log/$j.snRNA.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/snRNA/$j.snRNA.reverseMap.bam > 02.mapping/$j/snRNA/$j.snRNA.reverseMap.fastq
+
+cat 02.mapping/$j/snRNA/$j.unAligned.fq 02.mapping/$j/snRNA/$j.snRNA.reverseMap.fastq > 02.mapping/$j/snRNA/$j.snRNA.unmapped.fastq
+
+
+
+# map to srpRNA
+
+mkdir 02.mapping/$j/srpRNA_exon
+
+echo "start map to srpRNA_exon" >> log/$j.srpRNA_exon.log 2>> log/$j.srpRNA_exon.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/srpRNA_exon/$j.unAligned.fq -x src/srpRNA_exon 02.mapping/$j/snRNA/$j.snRNA.unmapped.fastq -S 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.sam > log/$j.srpRNA_exon.log 2> log/$j.srpRNA_exon.err
+
+samtools view -b -f 16 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.sam > 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.sam > 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.clean.bam
+
+rsem-tbam2gbam src/srpRNA_exon 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.clean.bam 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.rsem.clean.bam > log/$j.srpRNA_exon.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.reverseMap.bam > 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.reverseMap.fastq
+
+cat 02.mapping/$j/srpRNA_exon/$j.unAligned.fq 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.reverseMap.fastq > 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.unmapped.fastq
+
+
+
+# map to tRNA
+
+mkdir 02.mapping/$j/tRNA
+
+echo "start map to tRNA" >> log/$j.tRNA.log 2>> log/$j.tRNA.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/tRNA/$j.unAligned.fq -x src/tRNA 02.mapping/$j/srpRNA_exon/$j.srpRNA_exon.unmapped.fastq -S 02.mapping/$j/tRNA/$j.tRNA.sam > log/$j.tRNA.log 2> log/$j.tRNA.err
+
+samtools view -b -f 16 02.mapping/$j/tRNA/$j.tRNA.sam > 02.mapping/$j/tRNA/$j.tRNA.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/tRNA/$j.tRNA.sam > 02.mapping/$j/tRNA/$j.tRNA.clean.bam
+
+rsem-tbam2gbam src/tRNA 02.mapping/$j/tRNA/$j.tRNA.clean.bam 02.mapping/$j/tRNA/$j.tRNA.rsem.clean.bam > log/$j.tRNA.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/tRNA/$j.tRNA.reverseMap.bam > 02.mapping/$j/tRNA/$j.tRNA.reverseMap.fastq
+
+cat 02.mapping/$j/tRNA/$j.unAligned.fq 02.mapping/$j/tRNA/$j.tRNA.reverseMap.fastq > 02.mapping/$j/tRNA/$j.tRNA.unmapped.fastq
+
+
+
+# map to lncRNA
+
+mkdir 02.mapping/$j/lncRNA_exon
+
+echo "start map to lncRNA_exon" > log/$j.lncRNA_exon.log 2> log/$j.lncRNA_exon.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/lncRNA_exon/$j.unAligned.fq -x src/lncRNA_exon 02.mapping/$j/tRNA/$j.tRNA.unmapped.fastq -S 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.sam > log/$j.lncRNA_exon.log 2> log/$j.lncRNA_exon.err
+
+samtools view -b -f 16 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.sam > 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.sam > 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.clean.bam
+
+rsem-tbam2gbam src/lncRNA_exon 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.clean.bam 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.rsem.clean.bam > log/$j.lncRNA_exon.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.reverseMap.bam > 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.reverseMap.fastq
+
+cat 02.mapping/$j/lncRNA_exon/$j.unAligned.fq 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.reverseMap.fastq > 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.unmapped.fastq
+
+
+
+# map to mRNA
+
+mkdir 02.mapping/$j/mRNA_exon
+
+echo "start map to mRNA_exon" >> log/$j.mRNA_exon.log 2>> log/$j.mRNA_exon.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/mRNA_exon/$j.unAligned.fq -x src/mRNA_exon 02.mapping/$j/lncRNA_exon/$j.lncRNA_exon.unmapped.fastq -S 02.mapping/$j/mRNA_exon/$j.mRNA_exon.sam > log/$j.mRNA_exon.log 2> log/$j.mRNA_exon.err
+
+samtools view -b -f 16 02.mapping/$j/mRNA_exon/$j.mRNA_exon.sam > 02.mapping/$j/mRNA_exon/$j.mRNA_exon.reverseMap.bam
+
+samtools view -b -F 16 02.mapping/$j/mRNA_exon/$j.mRNA_exon.sam > 02.mapping/$j/mRNA_exon/$j.mRNA_exon.clean.bam
+
+rsem-tbam2gbam src/mRNA_exon 02.mapping/$j/mRNA_exon/$j.mRNA_exon.clean.bam 02.mapping/$j/mRNA_exon/$j.mRNA_exon.rsem.clean.bam > log/$j.mRNA_exon.tbam2gbam.log
+
+samtools fastq 02.mapping/$j/mRNA_exon/$j.mRNA_exon.reverseMap.bam > 02.mapping/$j/mRNA_exon/$j.mRNA_exon.reverseMap.fastq
+
+cat 02.mapping/$j/mRNA_exon/$j.unAligned.fq 02.mapping/$j/mRNA_exon/$j.mRNA_exon.reverseMap.fastq > 02.mapping/$j/mRNA_exon/$j.mRNA_exon.unmapped.fastq
+
+
+
+# map to genome hg38other region
+
+mkdir 02.mapping/$j/hg38other
+
+echo "start map to hg38other" >> log/$j.hg38other.log 2>> log/$j.hg38other.err
+
+bowtie2 -p 4 --sensitive-local --un 02.mapping/$j/hg38other/$j.unAligned.fq -x /BioII/lulab_b/shared/genomes/human_hg38/index/bowtie2_hg38_index/GRCh38_p10 02.mapping/$j/mRNA_exon/$j.mRNA_exon.unmapped.fastq -S 02.mapping/$j/hg38other/$j.hg38other.sam > log/$j.hg38other.log 2> log/$j.hg38other.err
+
+samtools view -S -b 02.mapping/$j/hg38other/$j.hg38other.sam > 02.mapping/$j/hg38other/$j.hg38other.clean.bam
+
+ln -s 02.mapping/$j/hg38other/$j.unAligned.fq 02.mapping/$j/hg38other/$j.hg38other.unmapped.fastq
+
+done;
+
 ```
 
 
