@@ -36,6 +36,8 @@ echo $j;
 mkdir /home/yanghaopu/projects/03.mapping/$j /home/yanghaopu/projects/03.mapping/$j/no_rRNA
 bowtie2 -p 4 --fr  --sensitive-local --un /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.no_rRNA.fq -x /home/yanghaopu/projects/src/rRNA_exon /home/yanghaopu/projects/01.preprocess/$j.cutadapt.fastq -S /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.rRNA_exon.sam > /home/yanghaopu/projects/log/$j.rm_rRNA.log 2> /home/yanghaopu/projects/log/$j.rm_rRNA.err
 
+#map to human genome
+
 
 
 
