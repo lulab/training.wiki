@@ -21,6 +21,26 @@ done
 
 I did this by modifying [this instruction](https://youngleebbs.gitbook.io/bioinfo-training/part-ii/1.preprocessing_mapping_qc) and my bash code, which is quite bulky and easy, will be uploaded later. Codes are mostly like this
 ```bash
+#cutadapt fisrt. 
+mkdir ~/projects/01.preprocess
+for i in `ls /home/yanghaopu/projects/00.rawdata | egrep -v 'zip|html'`;
+do j=${i%.*};
+echo $j;
+cutadapt -u -100 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC -m 16 --trim-n --too-short-output=/home/yanghaopu/projects/01.preprocess/${j}.tooShort.fastq -o ~/projects/01.preprocess/${j}.cutadapt.fastq ~/projects/00.rawdata/${j}.fastq >> ~/projects/log/${j}.cutadapt.log 2>>~/projects/log/${j}.cutadapt.err;
+done
+
+#remove rRNA
+for i in `ls /home/yanghaopu/projects/00.rawdata | egrep -v 'zip|html'`;
+do j=${i%.*};
+echo $j;
+mkdir /home/yanghaopu/projects/03.mapping/$j /home/yanghaopu/projects/03.mapping/$j/no_rRNA
+bowtie2 -p 4 --fr  --sensitive-local --un /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.no_rRNA.fq -x /home/yanghaopu/projects/src/rRNA_exon /home/yanghaopu/projects/01.preprocess/$j.cutadapt.fastq -S /home/yanghaopu/projects/03.mapping/$j/no_rRNA/$j.rRNA_exon.sam > /home/yanghaopu/projects/log/$j.rm_rRNA.log 2> /home/yanghaopu/projects/log/$j.rm_rRNA.err
+
+
+
+
+
+
 for i in BeforeSurgery_1 BeforeSurgery_2 BeforeSurgery_3 AfterSurgery_1 AfterSurgery_2 AfterSurgery_3 NC_1 NC_2 NC_3; 
 do echo "Mapping $i to hg"; 
 #Get timing benchmark
