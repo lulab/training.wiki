@@ -5,6 +5,7 @@
 
 
 #### [Additional Tutorial](https://youngleebbs.gitbook.io/bioinfo-training/)
+- [map_yhp](Benchmark-for-10%25-sample-and-mapping-by-Haopu-YANG)
 
 #### Shared Tips
 - **Setup**
