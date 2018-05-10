@@ -355,7 +355,7 @@ done;
 ```
 ### Collapse (Optional)
 If you want to save time , you can skip the collapse step, which is quite time-consuming. It works fine, and the expression matrix is built on un-collapsed data. 
-```
+```bash
 for i in `ls 00.rawdata | egrep -v 'zip|html'`;
 
 do j=${i%.*};
@@ -454,27 +454,15 @@ done;
 ```
 
 ### Build Expression Matrices
+```bash
 
+
+
+```
 
 
 ### Result
-
-The result seems somewhat bizarre and might need rectifying. 
-![](aaa.png)
-You can check the first tab in [this .xlsx file](https://www.dropbox.com/s/adth88loasyjglg/Sum.xlsx?dl=0) and the percentage is shown here: 
-
-
-| Sample           	| w/o rRNA 	| miRNA   	| Y_RNA  	| snRNA   	| srpRNA 	| tRNA   	| lncRNA 	| mRNA   	| others 	|
-|------------------	|----------	|---------	|--------	|---------	|--------	|--------	|--------	|--------	|--------	|
-| Before Surgery 1 	| 100%     	| 50.133% 	| 4.301% 	| 19.077% 	| 0.132% 	| 0.070% 	| 0.860% 	| 4.674% 	| 1.442% 	|
-| Before Surgery 2 	| 100%     	| 42.286% 	| 3.937% 	| 20.304% 	| 0.432% 	| 0.125% 	| 0.505% 	| 3.406% 	| 3.272% 	|
-| Before Surgery 3 	| 100%     	| 40.037% 	| 4.504% 	| 26.504% 	| 0.152% 	| 0.073% 	| 0.634% 	| 4.905% 	| 1.446% 	|
-| After Surgery 1  	| 100%     	| 33.140% 	| 6.337% 	| 33.697% 	| 0.206% 	| 0.130% 	| 1.099% 	| 5.402% 	| 2.512% 	|
-| After Surgery 2  	| 100%     	| 51.294% 	| 2.299% 	| 23.884% 	| 0.345% 	| 0.090% 	| 0.462% 	| 2.876% 	| 2.745% 	|
-| After Surgery 3  	| 100%     	| 28.082% 	| 6.188% 	| 41.277% 	| 0.154% 	| 0.108% 	| 1.019% 	| 5.257% 	| 1.618% 	|
-| NC 1             	| 100%     	| 32.969% 	| 3.033% 	| 59.009% 	| 0.022% 	| 0.040% 	| 0.372% 	| 3.608% 	| 0.763% 	|
-| NC 2             	| 100%     	| 29.542% 	| 2.858% 	| 61.278% 	| 0.020% 	| 0.044% 	| 0.480% 	| 3.710% 	| 0.688% 	|
-| NC 3             	| 100%     	| 35.948% 	| 3.544% 	| 17.732% 	| 0.018% 	| 0.051% 	| 0.438% 	| 3.864% 	| 0.872% 	|
+The result for mapping is listed [here](https://cloud.tsinghua.edu.cn/d/8ccbb72c81b34305a717/). 
 
 
 Thus we can check the distribution of each type of RNAs by taking weighted average. A pie chart is shown below; a boxplot can also show the distribution but not as clear. 
