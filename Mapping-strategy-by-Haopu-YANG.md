@@ -47,44 +47,19 @@ for j in AfterSurgery_1 AfterSurgery_2 AfterSurgery_3 BeforeSurgery_1 BeforeSurg
 ###Collapsing
 
 for j in AfterSurgery_1 AfterSurgery_2 AfterSurgery_3 BeforeSurgery_1 BeforeSurgery_2 BeforeSurgery_3 NC_1 NC_2 NC_3; do echo $j;
-> for l in 16 18 20 36;
-> do echo $l;
-> cutadapt -u -100 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC -m $l --trim-n --too-short-output=01.preprocess/$j.L${l}.tooShort.fastq -o 01.preprocess//$j.cutadapt.L${l}.fastq 00.rawdata/$j.fastq;
-> echo "complete" $j;
-> fastx_collapser -i 01.preprocess/$j.cutadapt.L${l}.fastq -o 01.preprocess/$j.cutadapt.L${l}.collapsed.fastq;
-> echo "Collapsed" $j; 
-> done;
-> done
-##map to miRNA
-
-for i in `ls 00.rawdata | egrep -v 'zip|html'`;
-
-do j=${i%.*};
-
-echo $j;
-
 for l in 16 18 20 36;
-
 do echo $l;
-
-# map to miRNA after collapse
-
-mkdir 02.mappingnew/$j/miRNA
-
-echo "start map to miRNA" >> log/$j.miRNA.log 2>> log/$j.L${l}.miRNA.err
-
-bowtie2 -p 4 --sensitive-local --no-unal --un 02.mappingnew/$j/miRNA/$j.L${l}.unAligned.fq -x src/miRNA 01.preprocess/$j.cutadapt.L${l}.fastq -S 02.mappingnew/$j/miRNA/$j.L${l}.miRNA.sam >> log/$j.L${l}.miRNA.log 2>> log/$j.L${l}.miRNA.err
-
+cutadapt -u -100 -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC -m $l --trim-n --too-short-output=01.preprocess/$j.L${l}.tooShort.fastq -o 01.preprocess//$j.cutadapt.L${l}.fastq 00.rawdata/$j.fastq;
+echo "complete" $j;
+fastx_collapser -i 01.preprocess/$j.cutadapt.L${l}.fastq -o 01.preprocess/$j.cutadapt.L${l}.collapsed.fastq;
+echo "Collapsed" $j; 
 done;
+done
 
-done;
-
+##map to miRNA after collapsing
 for i in `ls 00.rawdata | egrep -v 'zip|html'`;
-
 do j=${i%.*};
-
 echo $j;
-
 for l in 16 18 20 36;
 
 do echo $l;
