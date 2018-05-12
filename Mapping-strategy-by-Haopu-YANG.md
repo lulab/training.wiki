@@ -9,3 +9,5 @@ The [result](https://www.dropbox.com/s/ochlebl1t5ykzvz/After_Collapse_A.xlsx?dl=
 ## I x C
 ## II x C
 # Conclusion
+-------------------------
+UPDATE May 12: Found big prob. The counting after collapse does not match with uncollapsed ones. Very disappointing and not able to present the result this week. Current result can be found [here](https://cloud.tsinghua.edu.cn/f/7b532f6f5b9148f5a5cd/). 
