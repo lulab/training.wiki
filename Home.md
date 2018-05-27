@@ -5,8 +5,9 @@
 
 ## Study Group
 
-| [Training] Basic    | Siqi:                  | Pre-process and QC               |
+| Topic               | Persons                | Tasks                            |
 |---------------------|------------------------|----------------------------------|
+| [Training] Basic    | Siqi:                  | Pre-process and QC               |
 | gitbook             | Xupeng:                | Mapping, Expression Matrix       |
 |                     | Jingyi:                | Diff. Expression (& Clustering?) |
 |                     |                        |                                  |
