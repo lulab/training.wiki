@@ -5,6 +5,19 @@
 
 ## Study Group
 
+| [Training] Basic    | Siqi:                  | Pre-process and QC               |
+|---------------------|------------------------|----------------------------------|
+| gitbook             | Xupeng:                | Mapping, Expression Matrix       |
+|                     | Jingyi:                | Diff. Expression (& Clustering?) |
+|                     |                        |                                  |
+| [Training] Advanced | Zhiyu+Xupeng (+Jingyi) | Imputation                       |
+| gitbook             | -Binbin                | Normalization                    |
+|                     | Longchen+Haopu (+Siqi) | Cofounder (batch effect etc)     |
+|                     | -Li Yang               | Clustering                       |
+|                     |                        | Feature Selection                |
+|                     |                        | Machine Learning                 |
+
+
 #### Advanced Training for PART II
 
 |    Group              | Normalization | Imputation | Control and more... | 建议继续第二轮Advanced training  |   |   |   |   |
