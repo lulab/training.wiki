@@ -5,14 +5,14 @@
 
 ## Study Group
 
-| Topic               | Persons                | Tasks                            |
+| Topic               | Persons                | Tasks (gitbook)                  |
 |---------------------|------------------------|----------------------------------|
-| [Training] Basic    | Siqi:                  | Pre-process and QC               |
-| gitbook             | Xupeng:                | Mapping, Expression Matrix       |
+| **Basic**    | Siqi:                  | Pre-process and QC               |
+|          | Xupeng:                | Mapping, Expression Matrix       |
 |                     | Jingyi:                | Diff. Expression (& Clustering?) |
 |                     |                        |                                  |
-| [Training] Advanced | Zhiyu+Xupeng (+Jingyi) | Imputation                       |
-| gitbook             | -Binbin                | Normalization                    |
+| **Advanced** | Zhiyu+Xupeng (+Jingyi) | Imputation                       |
+| **2 groups**        | -Binbin                | Normalization                    |
 |                     | Longchen+Haopu (+Siqi) | Cofounder (batch effect etc)     |
 |                     | -Li Yang               | Clustering                       |
 |                     |                        | Feature Selection                |
